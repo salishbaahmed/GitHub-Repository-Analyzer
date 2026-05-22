@@ -1,0 +1,39 @@
+INSTRUCTIONS FOR RUNNING THE GITHUB REPOSITORY ANALYZER
+
+This tool fetches and analyzes repository statistics for any public GitHub username.
+
+=========================================
+1. STANDARD USAGE (No authentication)
+=========================================
+Open a terminal in this directory and run:
+
+    python main.py <github_username>
+
+Example:
+    python main.py octocat
+    python main.py torvalds
+    python main.py vinta
+
+=========================================
+2. AUTHENTICATED USAGE (Recommended for heavy use)
+=========================================
+GitHub limits unauthenticated API requests to 60 requests per hour. If you get a rate limit error, you can use a GitHub Personal Access Token (PAT):
+
+Option A: Pass the token directly as an argument:
+    python main.py <github_username> --token YOUR_GITHUB_TOKEN
+
+Option B: Set the GITHUB_TOKEN environment variable before running:
+    # Windows (PowerShell)
+    $env:GITHUB_TOKEN="YOUR_GITHUB_TOKEN"
+    python main.py <github_username>
+
+    # Windows (CMD / Command Prompt)
+    set GITHUB_TOKEN=YOUR_GITHUB_TOKEN
+    python main.py <github_username>
+
+=========================================
+3. RE-INSTALLING DEPENDENCIES
+=========================================
+If you move this project to another machine, run this command first to install the 'requests' library:
+
+    pip install -r requirements.txt
